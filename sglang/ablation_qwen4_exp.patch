@@ -1,0 +1,49 @@
+Optional, only for reproducing the ablations in the README (N-gram/PLE scaling and lm_head row-norm equalization).
+Not needed for the fix. Env vars: LANGFIX_PLE_SCALE (default 1.0), LANGFIX_WU_ROWSCALE (path to a [V] tensor from scripts/make_wu_scale.py).
+
+--- a/python/sglang/srt/models/qwen4_exp.py
++++ b/python/sglang/srt/models/qwen4_exp.py
+@@ -176,6 +176,12 @@
+     output[: topk.shape[0]].copy_(topk)
+ 
+ 
++# --- langfix ablations: PLE (N-gram) output scale and lm_head row scaling; defaults = original behaviour ---
++import os as _os
++_PLE_SCALE = float(_os.environ.get("LANGFIX_PLE_SCALE", "1.0"))
++_WU_SCALE_FILE = _os.environ.get("LANGFIX_WU_ROWSCALE", "")
++
++
+ def _get_ple_forward_mode(forward_batch: ForwardBatch) -> ForwardMode:
+     if forward_batch._original_forward_mode is not None:
+         return forward_batch._original_forward_mode
+@@ -259,6 +265,7 @@
+             forward_batch=forward_batch,
+             batch=batch.batch,
+         ),
++        alpha=_PLE_SCALE,
+         out=output,
+     )
+ 
+@@ -1962,8 +1969,8 @@
+             # token order: run on the gathered rows, keep this rank's rows.
+             full_rows = cp_gather_after_forward(residual, forward_batch)
+             embedding = self.ple(full_rows, forward_batch, ple_batch)
+-            return residual + cp_shard_hidden_states(embedding, forward_batch)
+-        return residual + self.ple(residual, forward_batch, ple_batch)
++            return residual + _PLE_SCALE * cp_shard_hidden_states(embedding, forward_batch)
++        return residual + _PLE_SCALE * self.ple(residual, forward_batch, ple_batch)
+ 
+     def _prepare_attn_stage(
+         self,
+@@ -2844,6 +2851,11 @@
+         skipped_visual_count = 0
+ 
+         for name, loaded_weight in weights:
++            # --- langfix ablation: lm_head row scaling (no-op unless LANGFIX_WU_ROWSCALE is set) ---
++            if name.endswith("lm_head.weight") and _WU_SCALE_FILE:
++                _sc = torch.load(_WU_SCALE_FILE).to(loaded_weight.device, torch.float32)
++                loaded_weight = (loaded_weight.float() * _sc[: loaded_weight.shape[0], None]).to(loaded_weight.dtype)
++                print("[WU] lm_head row scaling applied", flush=True)
+             if "rotary_emb.inv_freq" in name:
+                 continue
+             if "mtp" in name:

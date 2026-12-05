@@ -1,0 +1,36 @@
+--- a/python/sglang/srt/layers/logits_processor.py
++++ b/python/sglang/srt/layers/logits_processor.py
+@@ -150,6 +150,18 @@
+     return applies(x, w) or wide_applies(x, w)
+ 
+ 
++
++# --- langfix: language-conditional logit correction (https://github.com/yi-sudo/qwen4-langfix) ---
++import os as _lf_os
++_LANGFIX_CAPTURE = _lf_os.environ.get("LANGFIX_CAPTURE") == "1"
++_LANGFIX_CAPTURE_FILE = _lf_os.environ.get("LANGFIX_CAPTURE_FILE", "/dev/shm/langfix_hcap.pt")
++_LANGFIX = None
++if _lf_os.environ.get("LANGFIX_PATH"):
++    import torch as _lf_torch
++    _LANGFIX = {k: (v.cuda() if hasattr(v, "cuda") else v)
++                for k, v in _lf_torch.load(_lf_os.environ["LANGFIX_PATH"]).items()}
++    print("[LANGFIX] loaded beta=", _LANGFIX["beta"], "k=", _LANGFIX["D"].shape[0], flush=True)
++
+ class SamplingMaskStatus(IntEnum):
+     """Ordered by severity so distributed MAX reaches one policy decision."""
+ 
+@@ -1229,6 +1241,14 @@
+             logits = self._compute_lm_head(
+                 hidden_states, lm_head, embedding_bias, out=logits_buffer
+             )
++        # --- langfix: capture lm_head input / apply correction (no-op unless enabled) ---
++        if _LANGFIX_CAPTURE and hidden_states.shape[0] > 1:
++            torch.save(hidden_states.detach().to("cpu", torch.bfloat16), _LANGFIX_CAPTURE_FILE)
++        if _LANGFIX is not None and hidden_states.shape[-1] == _LANGFIX["D"].shape[1]:
++            _z = hidden_states.float() @ _LANGFIX["D"].t() + _LANGFIX["b"]
++            _p = torch.softmax(_z, dim=-1)                 # language probabilities, [N, K]
++            _corr = _p @ _LANGFIX["A"].t()                 # A is [V, K] -> correction [N, V]
++            logits[..., : _corr.shape[-1]] += (_LANGFIX["beta"] * _corr).to(logits.dtype)
+         _trace_e2e_logits("lm_head_returned", logits_shape=tuple(logits.shape))
+         if envs.SGLANG_TRACE_LOGITS_E2E_SYNC.get():
+             _trace_e2e_logits("post_lm_head_sync_enter")
