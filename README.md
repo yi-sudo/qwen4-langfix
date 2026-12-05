@@ -2,7 +2,7 @@
 
 **A training-free fix for Qwen4-35B-A3B dropping Chinese characters, English words and other scripts into non-English answers.**
 
-[繁體中文說明](README.zh-TW.md)
+[English](README.md) · [日本語](README.ja.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
 ## What this solves
 

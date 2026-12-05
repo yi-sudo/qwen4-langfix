@@ -2,7 +2,7 @@
 
 **不需要重新訓練，修正 Qwen4-35B-A3B 在非英文回答裡夾雜簡體字、英文單字和其他文字的問題。**
 
-[English](README.md)
+[English](README.md) · [日本語](README.ja.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
 ## 解決了什麼問題
 
@@ -179,6 +179,16 @@ LANGFIX_PATH=$PWD/langfix_v3c.pt python -m sglang.launch_server --model-path Rad
 - **英文單字只壓掉一部分。** 小寫英文的懲罰下限只有 −3，是為了保留 teamwork 這類外來語，所以泰文、德文還會剩一些。
 - **修不了語言能力本身的退步。** 例如 k3dani 回報的匈牙利文拼錯字、事實錯誤，這些都會留著。這個修正改的是「用哪種語言寫」，不是「寫得好不好」。
 - **24 種以外的語言**可能被誤判成相近的語言而被壓。要支援的話，把它加進步驟 3 重新訓練。
+
+## 檔案
+
+| 路徑 | 內容 |
+|---|---|
+| `langfix_v3c.pt` | 修正檔：`D` [24, 2048]、`b` [24]、`A` [248320, 24]、`beta`、`langs` |
+| `sglang/apply_patch.py`、`sglang/logits_processor.patch` | SGLang 修改 |
+| `sglang/ablation_qwen4_exp.patch` | 選用的排除實驗開關 |
+| `scripts/` | 資料、訓練、評測 |
+| `results/` | 原始回答：`leak210_*`（7 種語言測試，關 / 開 / 長度拉平）、`community_*`（重跑社群測試，關 / 開） |
 
 ## 授權
 
