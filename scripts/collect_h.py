@@ -1,10 +1,14 @@
 import os
 from config import CAPTURE_FILE, MODEL_DIR, SGLANG_URL, WORK_DIR
 import json, torch, requests, os, time
+import sys
 from transformers import AutoTokenizer
+# python collect_h.py [DS.json] [OUT.pt]   (v3c: lang_ds3.json -> hcap_ds3.pt; v4: lang_ds_v4new.json -> hcap_v4new.pt)
+DS=sys.argv[1] if len(sys.argv)>1 else "lang_ds3.json"
+OUT=sys.argv[2] if len(sys.argv)>2 else "hcap_ds3.pt"
 M=MODEL_DIR
 tok=AutoTokenizer.from_pretrained(M,trust_remote_code=True)
-ds=json.load(open("lang_ds3.json"))
+ds=json.load(open(DS))
 def ids_for(msgs,gen):
     r=tok.apply_chat_template(msgs,tokenize=True,add_generation_prompt=gen,enable_thinking=False)
     return list(r["input_ids"] if isinstance(r,dict) else r)
@@ -30,5 +34,5 @@ for n,(lang,q,text) in enumerate(ds):
     H.append(h[js]); Y.append(torch.tensor(full[st:en])); L+= [langs.index(lang)]*len(js)
     if n%200==0: print(n, round(time.time()-t0), "bad",bad, flush=True)
 H=torch.cat(H); Y=torch.cat(Y); L=torch.tensor(L)
-torch.save({"H":H,"Y":Y,"L":L,"langs":langs},os.path.join(WORK_DIR,"hcap_ds3.pt"))
+torch.save({"H":H,"Y":Y,"L":L,"langs":langs},os.path.join(WORK_DIR,OUT))
 print("done",H.shape,"bad",bad, {l:int((L==i).sum()) for i,l in enumerate(langs)})

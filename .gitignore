@@ -10,3 +10,4 @@ leak_*.json
 cmp_*.json
 langfix_probe.pt
 !results/*.json
+.drafts/

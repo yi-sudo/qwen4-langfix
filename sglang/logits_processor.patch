@@ -1,25 +1,30 @@
 --- a/python/sglang/srt/layers/logits_processor.py
 +++ b/python/sglang/srt/layers/logits_processor.py
-@@ -150,6 +150,18 @@
+@@ -149,6 +149,23 @@
+ 
      return applies(x, w) or wide_applies(x, w)
  
- 
++
 +
 +# --- langfix: language-conditional logit correction (https://github.com/yi-sudo/qwen4-langfix) ---
 +import os as _lf_os
 +_LANGFIX_CAPTURE = _lf_os.environ.get("LANGFIX_CAPTURE") == "1"
 +_LANGFIX_CAPTURE_FILE = _lf_os.environ.get("LANGFIX_CAPTURE_FILE", "/dev/shm/langfix_hcap.pt")
 +_LANGFIX = None
++_LANGFIX_GATE = None
 +if _lf_os.environ.get("LANGFIX_PATH"):
 +    import torch as _lf_torch
-+    _LANGFIX = {k: (v.cuda() if hasattr(v, "cuda") else v)
-+                for k, v in _lf_torch.load(_lf_os.environ["LANGFIX_PATH"]).items()}
-+    print("[LANGFIX] loaded beta=", _LANGFIX["beta"], "k=", _LANGFIX["D"].shape[0], flush=True)
-+
++    # kept on the CPU here and moved to the GPU on first use: no CUDA context in processes that never run the model
++    _LANGFIX = dict(_lf_torch.load(_lf_os.environ["LANGFIX_PATH"], map_location="cpu"))
++    if "gate_t0" in _LANGFIX:   # v4: when the probe is unsure, keep only what the candidate languages agree on
++        _LANGFIX_GATE = (float(_LANGFIX["gate_t0"]), float(_LANGFIX["gate_t1"]), float(_LANGFIX["gate_rho"]))
++        _LANGFIX["U"], _LANGFIX["inv"] = _lf_torch.unique(_LANGFIX["A"], dim=0, return_inverse=True)  # A: per script class
++        _LANGFIX["claimed"] = _LANGFIX["U"].amax(-1) >= 0      # some language uses this script
++    print("[LANGFIX] loaded beta=", _LANGFIX["beta"], "k=", _LANGFIX["D"].shape[0], "gate=", _LANGFIX_GATE, flush=True)
+ 
  class SamplingMaskStatus(IntEnum):
      """Ordered by severity so distributed MAX reaches one policy decision."""
- 
-@@ -1229,6 +1241,14 @@
+@@ -1229,6 +1246,26 @@
              logits = self._compute_lm_head(
                  hidden_states, lm_head, embedding_bias, out=logits_buffer
              )
@@ -27,9 +32,21 @@
 +        if _LANGFIX_CAPTURE and hidden_states.shape[0] > 1:
 +            torch.save(hidden_states.detach().to("cpu", torch.bfloat16), _LANGFIX_CAPTURE_FILE)
 +        if _LANGFIX is not None and hidden_states.shape[-1] == _LANGFIX["D"].shape[1]:
++            if _LANGFIX["D"].device != hidden_states.device:
++                for _k, _v in list(_LANGFIX.items()):
++                    if hasattr(_v, "to"):
++                        _LANGFIX[_k] = _v.to(hidden_states.device)
 +            _z = hidden_states.float() @ _LANGFIX["D"].t() + _LANGFIX["b"]
 +            _p = torch.softmax(_z, dim=-1)                 # language probabilities, [N, K]
 +            _corr = _p @ _LANGFIX["A"].t()                 # A is [V, K] -> correction [N, V]
++            if _LANGFIX_GATE is not None:                  # g·A·p + (1 - g)·agreed, g = clamp((max p - t0) / (t1 - t0), 0, 1)
++                _t0, _t1, _rho = _LANGFIX_GATE
++                _pm = _p.amax(-1, keepdim=True)
++                _g = ((_pm - _t0) / (_t1 - _t0)).clamp(0, 1)
++                _ok = (_p >= _pm.clamp(max=_rho)).float().log()            # plausible languages 0, others -inf
++                _m = (_LANGFIX["U"][None] + _ok[:, None, :]).amax(-1)      # mildest candidate penalty per class
++                _m = torch.where(_LANGFIX["claimed"][None], _m, torch.zeros_like(_m))
++                _corr = _g * _corr + (1 - _g) * _m[:, _LANGFIX["inv"]]
 +            logits[..., : _corr.shape[-1]] += (_LANGFIX["beta"] * _corr).to(logits.dtype)
          _trace_e2e_logits("lm_head_returned", logits_shape=tuple(logits.shape))
          if envs.SGLANG_TRACE_LOGITS_E2E_SYNC.get():

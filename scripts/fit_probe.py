@@ -3,7 +3,10 @@ from config import MODEL_DIR, WORK_DIR
 import json, torch, base64, re, opencc, sys
 from safetensors import safe_open
 dev="cuda"; torch.manual_seed(0)
-d=torch.load(os.path.join(WORK_DIR,"hcap_ds3.pt")); H,Y,L,langs=d["H"],d["Y"],d["L"],d["langs"]; K=len(langs)
+# captures to fit on: v3c used hcap_ds3.pt alone; v4 adds the six new languages:
+#   LANGFIX_HCAP=hcap_ds3.pt,hcap_v4new.pt
+from hcap_util import load_hcap
+H,Y,L,langs=load_hcap(os.environ.get("LANGFIX_HCAP","hcap_ds3.pt").split(",")); K=len(langs)
 M=MODEL_DIR; V=248320
 idx=json.load(open(f"{M}/model.safetensors.index.json"))["weight_map"]; k=[n for n in idx if n.endswith("lm_head.weight")][0]
 with safe_open(f"{M}/{idx[k]}","pt",device="cpu") as f: W=f.get_tensor(k).to(dev,torch.bfloat16)

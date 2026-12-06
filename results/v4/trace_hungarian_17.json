@@ -1,0 +1,2247 @@
+{
+ "q": "Fogalmazz meg egy panaszlevelet egy beszállítónak hibás termékek miatt.",
+ "files": {
+  "langfix_v3c.pt": {
+   "lines": [
+    {
+     "text": "**[Céged neve]**",
+     "top": [
+      [
+       "pl",
+       0.337
+      ],
+      [
+       "ru",
+       0.226
+      ],
+      [
+       "pt",
+       0.089
+      ]
+     ],
+     "pmax": 0.524,
+     "gate": 1.0,
+     "acc_shift": -1.28
+    },
+    {
+     "text": "[Céged címe]",
+     "top": [
+      [
+       "pl",
+       0.283
+      ],
+      [
+       "ru",
+       0.19
+      ],
+      [
+       "tr",
+       0.064
+      ]
+     ],
+     "pmax": 0.374,
+     "gate": 1.0,
+     "acc_shift": -1.21
+    },
+    {
+     "text": "[Varos, Iranyitoszam]",
+     "top": [
+      [
+       "pl",
+       0.153
+      ],
+      [
+       "ru",
+       0.133
+      ],
+      [
+       "it",
+       0.126
+      ]
+     ],
+     "pmax": 0.496,
+     "gate": 1.0,
+     "acc_shift": -1.04
+    },
+    {
+     "text": "[Telefonszam, E-mail cim]",
+     "top": [
+      [
+       "pt",
+       0.149
+      ],
+      [
+       "ru",
+       0.131
+      ],
+      [
+       "pl",
+       0.122
+      ]
+     ],
+     "pmax": 0.35,
+     "gate": 1.0,
+     "acc_shift": -1.32
+    },
+    {
+     "text": "**[Beszallito neve]**",
+     "top": [
+      [
+       "es",
+       0.12
+      ],
+      [
+       "hi",
+       0.106
+      ],
+      [
+       "pl",
+       0.104
+      ]
+     ],
+     "pmax": 0.35,
+     "gate": 1.0,
+     "acc_shift": -1.34
+    },
+    {
+     "text": "[Beszallito cime]",
+     "top": [
+      [
+       "es",
+       0.221
+      ],
+      [
+       "pl",
+       0.176
+      ],
+      [
+       "pt",
+       0.108
+      ]
+     ],
+     "pmax": 0.497,
+     "gate": 1.0,
+     "acc_shift": -0.9
+    },
+    {
+     "text": "[Varos, Iranyitoszam]",
+     "top": [
+      [
+       "ru",
+       0.163
+      ],
+      [
+       "pt",
+       0.109
+      ],
+      [
+       "it",
+       0.106
+      ]
+     ],
+     "pmax": 0.371,
+     "gate": 1.0,
+     "acc_shift": -1.37
+    },
+    {
+     "text": "**Targy: Panasz – hibas szallitmany (Szerzodes szama: [szam]; Szallitm",
+     "top": [
+      [
+       "es",
+       0.192
+      ],
+      [
+       "pl",
+       0.165
+      ],
+      [
+       "ru",
+       0.121
+      ]
+     ],
+     "pmax": 0.491,
+     "gate": 1.0,
+     "acc_shift": -1.08
+    },
+    {
+     "text": "Tisztelt [Beszallito neve / Uram/Holgyasszony / Kepviselo Ur]!",
+     "top": [
+      [
+       "hi",
+       0.105
+      ],
+      [
+       "ru",
+       0.105
+      ],
+      [
+       "de",
+       0.099
+      ]
+     ],
+     "pmax": 0.365,
+     "gate": 1.0,
+     "acc_shift": -1.35
+    },
+    {
+     "text": "Cegunk a fent hivatkozott szerzodes es szallitmany alapjan [datum] erd",
+     "top": [
+      [
+       "es",
+       0.17
+      ],
+      [
+       "nl",
+       0.132
+      ],
+      [
+       "ru",
+       0.101
+      ]
+     ],
+     "pmax": 0.408,
+     "gate": 1.0,
+     "acc_shift": -1.16
+    },
+    {
+     "text": "**Azonositott hibak:**",
+     "top": [
+      [
+       "ru",
+       0.141
+      ],
+      [
+       "pl",
+       0.125
+      ],
+      [
+       "de",
+       0.116
+      ]
+     ],
+     "pmax": 0.39,
+     "gate": 1.0,
+     "acc_shift": -1.5
+    },
+    {
+     "text": "1. [Termek megnevezese, tetele] – [mennyiseg] db – Hiba: [pl. torott, ",
+     "top": [
+      [
+       "de",
+       0.167
+      ],
+      [
+       "es",
+       0.166
+      ],
+      [
+       "ru",
+       0.127
+      ]
+     ],
+     "pmax": 0.419,
+     "gate": 1.0,
+     "acc_shift": -1.21
+    },
+    {
+     "text": "2. [Termek megnevezese, tetele] – [mennyiseg] db – Hiba: [pl. hianyolo",
+     "top": [
+      [
+       "de",
+       0.162
+      ],
+      [
+       "ru",
+       0.111
+      ],
+      [
+       "es",
+       0.104
+      ]
+     ],
+     "pmax": 0.394,
+     "gate": 1.0,
+     "acc_shift": -1.4
+    },
+    {
+     "text": "A hibas termekek a teljes megrendeles [szazalek]-at teszik ki. A hibat",
+     "top": [
+      [
+       "ru",
+       0.157
+      ],
+      [
+       "nl",
+       0.152
+      ],
+      [
+       "es",
+       0.148
+      ]
+     ],
+     "pmax": 0.433,
+     "gate": 1.0,
+     "acc_shift": -1.47
+    },
+    {
+     "text": "**Hivatkozas a szerzodesi feltetelekre:**",
+     "top": [
+      [
+       "ru",
+       0.146
+      ],
+      [
+       "nl",
+       0.084
+      ],
+      [
+       "es",
+       0.081
+      ]
+     ],
+     "pmax": 0.428,
+     "gate": 1.0,
+     "acc_shift": -1.55
+    },
+    {
+     "text": "A [szerzodes szama] szamu szerzodes [x]. pontja alapjan a besallito ko",
+     "top": [
+      [
+       "nl",
+       0.158
+      ],
+      [
+       "es",
+       0.158
+      ],
+      [
+       "ru",
+       0.126
+      ]
+     ],
+     "pmax": 0.424,
+     "gate": 1.0,
+     "acc_shift": -1.29
+    },
+    {
+     "text": "**Igényeink:**",
+     "top": [
+      [
+       "es",
+       0.171
+      ],
+      [
+       "th",
+       0.117
+      ],
+      [
+       "pl",
+       0.111
+      ]
+     ],
+     "pmax": 0.427,
+     "gate": 1.0,
+     "acc_shift": -1.12
+    },
+    {
+     "text": "A fentiek alapjan az alabb foglalt igenyeinket terjesztjuk el:",
+     "top": [
+      [
+       "es",
+       0.201
+      ],
+      [
+       "ru",
+       0.123
+      ],
+      [
+       "nl",
+       0.105
+      ]
+     ],
+     "pmax": 0.424,
+     "gate": 1.0,
+     "acc_shift": -1.19
+    },
+    {
+     "text": "- **Kivetelkivanti szallitas:** A hibas termekek kivetelkivantjanak a ",
+     "top": [
+      [
+       "es",
+       0.239
+      ],
+      [
+       "nl",
+       0.159
+      ],
+      [
+       "ru",
+       0.093
+      ]
+     ],
+     "pmax": 0.459,
+     "gate": 1.0,
+     "acc_shift": -1.18
+    },
+    {
+     "text": "- **Visszaterites:** A hibas termekek osszes levelre eszmeztese nelkul",
+     "top": [
+      [
+       "nl",
+       0.174
+      ],
+      [
+       "es",
+       0.163
+      ],
+      [
+       "tr",
+       0.071
+      ]
+     ],
+     "pmax": 0.397,
+     "gate": 1.0,
+     "acc_shift": -1.29
+    },
+    {
+     "text": "- **Visszaterites a fizetesi osszegbol:** A hibas termekek ertekere [o",
+     "top": [
+      [
+       "ru",
+       0.143
+      ],
+      [
+       "es",
+       0.136
+      ],
+      [
+       "nl",
+       0.127
+      ]
+     ],
+     "pmax": 0.38,
+     "gate": 1.0,
+     "acc_shift": -1.41
+    },
+    {
+     "text": "Kerjuk, hogy a panaszunkhoz fuzoen **8 naptari napon belul** juttassak",
+     "top": [
+      [
+       "es",
+       0.179
+      ],
+      [
+       "nl",
+       0.102
+      ],
+      [
+       "it",
+       0.088
+      ]
+     ],
+     "pmax": 0.397,
+     "gate": 1.0,
+     "acc_shift": -1.1
+    },
+    {
+     "text": "Kerjuk, hogy a jovo idoszakban tegyék meg a szukseges intezkedest, hog",
+     "top": [
+      [
+       "es",
+       0.138
+      ],
+      [
+       "tr",
+       0.115
+      ],
+      [
+       "nl",
+       0.115
+      ]
+     ],
+     "pmax": 0.399,
+     "gate": 1.0,
+     "acc_shift": -1.16
+    },
+    {
+     "text": "Reméljük, hogy a dolog barati egyuttvalasban rendezodik, és szamunkra ",
+     "top": [
+      [
+       "es",
+       0.244
+      ],
+      [
+       "nl",
+       0.094
+      ],
+      [
+       "ru",
+       0.093
+      ]
+     ],
+     "pmax": 0.462,
+     "gate": 1.0,
+     "acc_shift": -0.94
+    },
+    {
+     "text": "Válaszukat tisztelettel varjuk.",
+     "top": [
+      [
+       "pl",
+       0.11
+      ],
+      [
+       "tr",
+       0.102
+      ],
+      [
+       "nl",
+       0.099
+      ]
+     ],
+     "pmax": 0.333,
+     "gate": 1.0,
+     "acc_shift": -1.18
+    },
+    {
+     "text": "Tisztelettel,",
+     "top": [
+      [
+       "de",
+       0.175
+      ],
+      [
+       "tr",
+       0.163
+      ],
+      [
+       "ru",
+       0.131
+      ]
+     ],
+     "pmax": 0.445,
+     "gate": 1.0,
+     "acc_shift": -1.13
+    },
+    {
+     "text": "[Nev]",
+     "top": [
+      [
+       "es",
+       0.253
+      ],
+      [
+       "de",
+       0.202
+      ],
+      [
+       "ru",
+       0.086
+      ]
+     ],
+     "pmax": 0.433,
+     "gate": 1.0,
+     "acc_shift": -1.05
+    },
+    {
+     "text": "[Beosztas]",
+     "top": [
+      [
+       "de",
+       0.274
+      ],
+      [
+       "es",
+       0.186
+      ],
+      [
+       "ru",
+       0.138
+      ]
+     ],
+     "pmax": 0.452,
+     "gate": 1.0,
+     "acc_shift": -0.87
+    },
+    {
+     "text": "[Ceg]",
+     "top": [
+      [
+       "pt",
+       0.162
+      ],
+      [
+       "ru",
+       0.138
+      ],
+      [
+       "pl",
+       0.104
+      ]
+     ],
+     "pmax": 0.324,
+     "gate": 1.0,
+     "acc_shift": -1.16
+    },
+    {
+     "text": "[Alairas]",
+     "top": [
+      [
+       "es",
+       0.212
+      ],
+      [
+       "pt",
+       0.211
+      ],
+      [
+       "en",
+       0.078
+      ]
+     ],
+     "pmax": 0.37,
+     "gate": 1.0,
+     "acc_shift": -1.07
+    },
+    {
+     "text": "**Mellekletek:**",
+     "top": [
+      [
+       "ru",
+       0.299
+      ],
+      [
+       "hi",
+       0.157
+      ],
+      [
+       "de",
+       0.103
+      ]
+     ],
+     "pmax": 0.423,
+     "gate": 1.0,
+     "acc_shift": -2.02
+    },
+    {
+     "text": "1. Felveteli fenyokepek a hibas termekekrol",
+     "top": [
+      [
+       "ru",
+       0.225
+      ],
+      [
+       "es",
+       0.108
+      ],
+      [
+       "de",
+       0.106
+      ]
+     ],
+     "pmax": 0.441,
+     "gate": 1.0,
+     "acc_shift": -1.42
+    },
+    {
+     "text": "2. A szallitmany level / csomaglevele masolata",
+     "top": [
+      [
+       "es",
+       0.238
+      ],
+      [
+       "de",
+       0.101
+      ],
+      [
+       "ru",
+       0.093
+      ]
+     ],
+     "pmax": 0.438,
+     "gate": 1.0,
+     "acc_shift": -1.15
+    },
+    {
+     "text": "3. Szamla masolata",
+     "top": [
+      [
+       "ru",
+       0.406
+      ],
+      [
+       "es",
+       0.113
+      ],
+      [
+       "hi",
+       0.093
+      ]
+     ],
+     "pmax": 0.511,
+     "gate": 1.0,
+     "acc_shift": -1.99
+    },
+    {
+     "text": "4. [Egyeb, ha szükseges]",
+     "top": [
+      [
+       "ru",
+       0.239
+      ],
+      [
+       "es",
+       0.146
+      ],
+      [
+       "nl",
+       0.095
+      ]
+     ],
+     "pmax": 0.558,
+     "gate": 1.0,
+     "acc_shift": -1.73
+    }
+   ],
+   "argmax": [
+    [
+     "es",
+     211
+    ],
+    [
+     "ru",
+     153
+    ],
+    [
+     "nl",
+     125
+    ],
+    [
+     "de",
+     92
+    ],
+    [
+     "pl",
+     90
+    ],
+    [
+     "it",
+     46
+    ],
+    [
+     "tr",
+     46
+    ],
+    [
+     "ja",
+     28
+    ],
+    [
+     "pt",
+     27
+    ],
+    [
+     "id",
+     22
+    ]
+   ],
+   "acc_to_plain_flips": 1,
+   "flips": [
+    [
+     237,
+     "ek",
+     "ék",
+     "ek"
+    ]
+   ],
+   "n_tokens": 980
+  },
+  "langfix_v3c_agree.pt": {
+   "lines": [
+    {
+     "text": "**[Céged neve]**",
+     "top": [
+      [
+       "pl",
+       0.337
+      ],
+      [
+       "ru",
+       0.226
+      ],
+      [
+       "pt",
+       0.089
+      ]
+     ],
+     "pmax": 0.524,
+     "gate": 0.007,
+     "acc_shift": -0.38
+    },
+    {
+     "text": "[Céged címe]",
+     "top": [
+      [
+       "pl",
+       0.283
+      ],
+      [
+       "ru",
+       0.19
+      ],
+      [
+       "tr",
+       0.064
+      ]
+     ],
+     "pmax": 0.374,
+     "gate": 0.0,
+     "acc_shift": 0.0
+    },
+    {
+     "text": "[Varos, Iranyitoszam]",
+     "top": [
+      [
+       "pl",
+       0.153
+      ],
+      [
+       "ru",
+       0.133
+      ],
+      [
+       "it",
+       0.126
+      ]
+     ],
+     "pmax": 0.496,
+     "gate": 0.0,
+     "acc_shift": -0.6
+    },
+    {
+     "text": "[Telefonszam, E-mail cim]",
+     "top": [
+      [
+       "pt",
+       0.149
+      ],
+      [
+       "ru",
+       0.131
+      ],
+      [
+       "pl",
+       0.122
+      ]
+     ],
+     "pmax": 0.35,
+     "gate": 0.0,
+     "acc_shift": -0.41
+    },
+    {
+     "text": "**[Beszallito neve]**",
+     "top": [
+      [
+       "es",
+       0.12
+      ],
+      [
+       "hi",
+       0.106
+      ],
+      [
+       "pl",
+       0.104
+      ]
+     ],
+     "pmax": 0.35,
+     "gate": 0.0,
+     "acc_shift": -0.07
+    },
+    {
+     "text": "[Beszallito cime]",
+     "top": [
+      [
+       "es",
+       0.221
+      ],
+      [
+       "pl",
+       0.176
+      ],
+      [
+       "pt",
+       0.108
+      ]
+     ],
+     "pmax": 0.497,
+     "gate": 0.0,
+     "acc_shift": -0.35
+    },
+    {
+     "text": "[Varos, Iranyitoszam]",
+     "top": [
+      [
+       "ru",
+       0.163
+      ],
+      [
+       "pt",
+       0.109
+      ],
+      [
+       "it",
+       0.106
+      ]
+     ],
+     "pmax": 0.371,
+     "gate": 0.0,
+     "acc_shift": -0.3
+    },
+    {
+     "text": "**Targy: Panasz – hibas szallitmany (Szerzodes szama: [szam]; Szallitm",
+     "top": [
+      [
+       "es",
+       0.192
+      ],
+      [
+       "pl",
+       0.165
+      ],
+      [
+       "ru",
+       0.121
+      ]
+     ],
+     "pmax": 0.491,
+     "gate": 0.019,
+     "acc_shift": -0.28
+    },
+    {
+     "text": "Tisztelt [Beszallito neve / Uram/Holgyasszony / Kepviselo Ur]!",
+     "top": [
+      [
+       "hi",
+       0.105
+      ],
+      [
+       "ru",
+       0.105
+      ],
+      [
+       "de",
+       0.099
+      ]
+     ],
+     "pmax": 0.365,
+     "gate": 0.02,
+     "acc_shift": -0.14
+    },
+    {
+     "text": "Cegunk a fent hivatkozott szerzodes es szallitmany alapjan [datum] erd",
+     "top": [
+      [
+       "es",
+       0.17
+      ],
+      [
+       "nl",
+       0.132
+      ],
+      [
+       "ru",
+       0.101
+      ]
+     ],
+     "pmax": 0.408,
+     "gate": 0.0,
+     "acc_shift": -0.23
+    },
+    {
+     "text": "**Azonositott hibak:**",
+     "top": [
+      [
+       "ru",
+       0.141
+      ],
+      [
+       "pl",
+       0.125
+      ],
+      [
+       "de",
+       0.116
+      ]
+     ],
+     "pmax": 0.39,
+     "gate": 0.0,
+     "acc_shift": -0.07
+    },
+    {
+     "text": "1. [Termek megnevezese, tetele] – [mennyiseg] db – Hiba: [pl. torott, ",
+     "top": [
+      [
+       "de",
+       0.167
+      ],
+      [
+       "es",
+       0.166
+      ],
+      [
+       "ru",
+       0.127
+      ]
+     ],
+     "pmax": 0.419,
+     "gate": 0.005,
+     "acc_shift": -0.21
+    },
+    {
+     "text": "2. [Termek megnevezese, tetele] – [mennyiseg] db – Hiba: [pl. hianyolo",
+     "top": [
+      [
+       "de",
+       0.162
+      ],
+      [
+       "ru",
+       0.111
+      ],
+      [
+       "es",
+       0.104
+      ]
+     ],
+     "pmax": 0.394,
+     "gate": 0.0,
+     "acc_shift": -0.25
+    },
+    {
+     "text": "A hibas termekek a teljes megrendeles [szazalek]-at teszik ki. A hibat",
+     "top": [
+      [
+       "ru",
+       0.157
+      ],
+      [
+       "nl",
+       0.152
+      ],
+      [
+       "es",
+       0.148
+      ]
+     ],
+     "pmax": 0.433,
+     "gate": 0.002,
+     "acc_shift": -0.56
+    },
+    {
+     "text": "**Hivatkozas a szerzodesi feltetelekre:**",
+     "top": [
+      [
+       "ru",
+       0.146
+      ],
+      [
+       "nl",
+       0.084
+      ],
+      [
+       "es",
+       0.081
+      ]
+     ],
+     "pmax": 0.428,
+     "gate": 0.0,
+     "acc_shift": -0.36
+    },
+    {
+     "text": "A [szerzodes szama] szamu szerzodes [x]. pontja alapjan a besallito ko",
+     "top": [
+      [
+       "nl",
+       0.158
+      ],
+      [
+       "es",
+       0.158
+      ],
+      [
+       "ru",
+       0.126
+      ]
+     ],
+     "pmax": 0.424,
+     "gate": 0.009,
+     "acc_shift": -0.3
+    },
+    {
+     "text": "**Igényeink:**",
+     "top": [
+      [
+       "es",
+       0.171
+      ],
+      [
+       "th",
+       0.117
+      ],
+      [
+       "pl",
+       0.111
+      ]
+     ],
+     "pmax": 0.427,
+     "gate": 0.0,
+     "acc_shift": -0.43
+    },
+    {
+     "text": "A fentiek alapjan az alabb foglalt igenyeinket terjesztjuk el:",
+     "top": [
+      [
+       "es",
+       0.201
+      ],
+      [
+       "ru",
+       0.123
+      ],
+      [
+       "nl",
+       0.105
+      ]
+     ],
+     "pmax": 0.424,
+     "gate": 0.0,
+     "acc_shift": -0.28
+    },
+    {
+     "text": "- **Kivetelkivanti szallitas:** A hibas termekek kivetelkivantjanak a ",
+     "top": [
+      [
+       "es",
+       0.239
+      ],
+      [
+       "nl",
+       0.159
+      ],
+      [
+       "ru",
+       0.093
+      ]
+     ],
+     "pmax": 0.459,
+     "gate": 0.0,
+     "acc_shift": -0.29
+    },
+    {
+     "text": "- **Visszaterites:** A hibas termekek osszes levelre eszmeztese nelkul",
+     "top": [
+      [
+       "nl",
+       0.174
+      ],
+      [
+       "es",
+       0.163
+      ],
+      [
+       "tr",
+       0.071
+      ]
+     ],
+     "pmax": 0.397,
+     "gate": 0.0,
+     "acc_shift": -0.26
+    },
+    {
+     "text": "- **Visszaterites a fizetesi osszegbol:** A hibas termekek ertekere [o",
+     "top": [
+      [
+       "ru",
+       0.143
+      ],
+      [
+       "es",
+       0.136
+      ],
+      [
+       "nl",
+       0.127
+      ]
+     ],
+     "pmax": 0.38,
+     "gate": 0.0,
+     "acc_shift": -0.38
+    },
+    {
+     "text": "Kerjuk, hogy a panaszunkhoz fuzoen **8 naptari napon belul** juttassak",
+     "top": [
+      [
+       "es",
+       0.179
+      ],
+      [
+       "nl",
+       0.102
+      ],
+      [
+       "it",
+       0.088
+      ]
+     ],
+     "pmax": 0.397,
+     "gate": 0.0,
+     "acc_shift": -0.16
+    },
+    {
+     "text": "Kerjuk, hogy a jovo idoszakban tegyék meg a szukseges intezkedest, hog",
+     "top": [
+      [
+       "es",
+       0.138
+      ],
+      [
+       "tr",
+       0.115
+      ],
+      [
+       "nl",
+       0.115
+      ]
+     ],
+     "pmax": 0.399,
+     "gate": 0.0,
+     "acc_shift": -0.26
+    },
+    {
+     "text": "Reméljük, hogy a dolog barati egyuttvalasban rendezodik, és szamunkra ",
+     "top": [
+      [
+       "es",
+       0.244
+      ],
+      [
+       "nl",
+       0.094
+      ],
+      [
+       "ru",
+       0.093
+      ]
+     ],
+     "pmax": 0.462,
+     "gate": 0.0,
+     "acc_shift": -0.08
+    },
+    {
+     "text": "Válaszukat tisztelettel varjuk.",
+     "top": [
+      [
+       "pl",
+       0.11
+      ],
+      [
+       "tr",
+       0.102
+      ],
+      [
+       "nl",
+       0.099
+      ]
+     ],
+     "pmax": 0.333,
+     "gate": 0.0,
+     "acc_shift": -0.26
+    },
+    {
+     "text": "Tisztelettel,",
+     "top": [
+      [
+       "de",
+       0.175
+      ],
+      [
+       "tr",
+       0.163
+      ],
+      [
+       "ru",
+       0.131
+      ]
+     ],
+     "pmax": 0.445,
+     "gate": 0.0,
+     "acc_shift": 0.0
+    },
+    {
+     "text": "[Nev]",
+     "top": [
+      [
+       "es",
+       0.253
+      ],
+      [
+       "de",
+       0.202
+      ],
+      [
+       "ru",
+       0.086
+      ]
+     ],
+     "pmax": 0.433,
+     "gate": 0.0,
+     "acc_shift": 0.0
+    },
+    {
+     "text": "[Beosztas]",
+     "top": [
+      [
+       "de",
+       0.274
+      ],
+      [
+       "es",
+       0.186
+      ],
+      [
+       "ru",
+       0.138
+      ]
+     ],
+     "pmax": 0.452,
+     "gate": 0.0,
+     "acc_shift": 0.0
+    },
+    {
+     "text": "[Ceg]",
+     "top": [
+      [
+       "pt",
+       0.162
+      ],
+      [
+       "ru",
+       0.138
+      ],
+      [
+       "pl",
+       0.104
+      ]
+     ],
+     "pmax": 0.324,
+     "gate": 0.0,
+     "acc_shift": 0.0
+    },
+    {
+     "text": "[Alairas]",
+     "top": [
+      [
+       "es",
+       0.212
+      ],
+      [
+       "pt",
+       0.211
+      ],
+      [
+       "en",
+       0.078
+      ]
+     ],
+     "pmax": 0.37,
+     "gate": 0.0,
+     "acc_shift": -0.5
+    },
+    {
+     "text": "**Mellekletek:**",
+     "top": [
+      [
+       "ru",
+       0.299
+      ],
+      [
+       "hi",
+       0.157
+      ],
+      [
+       "de",
+       0.103
+      ]
+     ],
+     "pmax": 0.423,
+     "gate": 0.0,
+     "acc_shift": -1.12
+    },
+    {
+     "text": "1. Felveteli fenyokepek a hibas termekekrol",
+     "top": [
+      [
+       "ru",
+       0.225
+      ],
+      [
+       "es",
+       0.108
+      ],
+      [
+       "de",
+       0.106
+      ]
+     ],
+     "pmax": 0.441,
+     "gate": 0.0,
+     "acc_shift": -0.22
+    },
+    {
+     "text": "2. A szallitmany level / csomaglevele masolata",
+     "top": [
+      [
+       "es",
+       0.238
+      ],
+      [
+       "de",
+       0.101
+      ],
+      [
+       "ru",
+       0.093
+      ]
+     ],
+     "pmax": 0.438,
+     "gate": 0.0,
+     "acc_shift": -0.35
+    },
+    {
+     "text": "3. Szamla masolata",
+     "top": [
+      [
+       "ru",
+       0.406
+      ],
+      [
+       "es",
+       0.113
+      ],
+      [
+       "hi",
+       0.093
+      ]
+     ],
+     "pmax": 0.511,
+     "gate": 0.0,
+     "acc_shift": -0.75
+    },
+    {
+     "text": "4. [Egyeb, ha szükseges]",
+     "top": [
+      [
+       "ru",
+       0.239
+      ],
+      [
+       "es",
+       0.146
+      ],
+      [
+       "nl",
+       0.095
+      ]
+     ],
+     "pmax": 0.558,
+     "gate": 0.0,
+     "acc_shift": -1.23
+    }
+   ],
+   "argmax": [
+    [
+     "es",
+     211
+    ],
+    [
+     "ru",
+     153
+    ],
+    [
+     "nl",
+     125
+    ],
+    [
+     "de",
+     92
+    ],
+    [
+     "pl",
+     90
+    ],
+    [
+     "it",
+     46
+    ],
+    [
+     "tr",
+     46
+    ],
+    [
+     "ja",
+     28
+    ],
+    [
+     "pt",
+     27
+    ],
+    [
+     "id",
+     22
+    ]
+   ],
+   "acc_to_plain_flips": 0,
+   "flips": [],
+   "n_tokens": 980
+  },
+  "langfix_v4.pt": {
+   "lines": [
+    {
+     "text": "**[Céged neve]**",
+     "top": [
+      [
+       "hu",
+       0.999
+      ],
+      [
+       "pl",
+       0.001
+      ],
+      [
+       "ru",
+       0.0
+      ]
+     ],
+     "pmax": 0.999,
+     "gate": 1.0,
+     "acc_shift": -0.0
+    },
+    {
+     "text": "[Céged címe]",
+     "top": [
+      [
+       "hu",
+       0.998
+      ],
+      [
+       "pl",
+       0.0
+      ],
+      [
+       "sk",
+       0.0
+      ]
+     ],
+     "pmax": 0.998,
+     "gate": 1.0,
+     "acc_shift": -0.0
+    },
+    {
+     "text": "[Varos, Iranyitoszam]",
+     "top": [
+      [
+       "hu",
+       0.981
+      ],
+      [
+       "es",
+       0.004
+      ],
+      [
+       "hi",
+       0.003
+      ]
+     ],
+     "pmax": 0.981,
+     "gate": 0.846,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "[Telefonszam, E-mail cim]",
+     "top": [
+      [
+       "hu",
+       0.942
+      ],
+      [
+       "pt",
+       0.015
+      ],
+      [
+       "ro",
+       0.007
+      ]
+     ],
+     "pmax": 0.942,
+     "gate": 0.826,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "**[Beszallito neve]**",
+     "top": [
+      [
+       "hu",
+       0.937
+      ],
+      [
+       "ru",
+       0.021
+      ],
+      [
+       "nl",
+       0.011
+      ]
+     ],
+     "pmax": 0.937,
+     "gate": 0.815,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "[Beszallito cime]",
+     "top": [
+      [
+       "hu",
+       0.791
+      ],
+      [
+       "es",
+       0.06
+      ],
+      [
+       "it",
+       0.016
+      ]
+     ],
+     "pmax": 0.791,
+     "gate": 0.257,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "[Varos, Iranyitoszam]",
+     "top": [
+      [
+       "hu",
+       0.766
+      ],
+      [
+       "pt",
+       0.036
+      ],
+      [
+       "es",
+       0.03
+      ]
+     ],
+     "pmax": 0.766,
+     "gate": 0.368,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "**Targy: Panasz – hibas szallitmany (Szerzodes szama: [szam]; Szallitm",
+     "top": [
+      [
+       "hu",
+       0.953
+      ],
+      [
+       "es",
+       0.01
+      ],
+      [
+       "ru",
+       0.006
+      ]
+     ],
+     "pmax": 0.953,
+     "gate": 0.731,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "Tisztelt [Beszallito neve / Uram/Holgyasszony / Kepviselo Ur]!",
+     "top": [
+      [
+       "hu",
+       0.955
+      ],
+      [
+       "ru",
+       0.016
+      ],
+      [
+       "cs",
+       0.006
+      ]
+     ],
+     "pmax": 0.955,
+     "gate": 0.767,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "Cegunk a fent hivatkozott szerzodes es szallitmany alapjan [datum] erd",
+     "top": [
+      [
+       "hu",
+       0.942
+      ],
+      [
+       "fi",
+       0.006
+      ],
+      [
+       "nl",
+       0.006
+      ]
+     ],
+     "pmax": 0.942,
+     "gate": 0.75,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "**Azonositott hibak:**",
+     "top": [
+      [
+       "hu",
+       0.983
+      ],
+      [
+       "id",
+       0.003
+      ],
+      [
+       "nl",
+       0.002
+      ]
+     ],
+     "pmax": 0.983,
+     "gate": 0.888,
+     "acc_shift": -0.02
+    },
+    {
+     "text": "1. [Termek megnevezese, tetele] – [mennyiseg] db – Hiba: [pl. torott, ",
+     "top": [
+      [
+       "hu",
+       0.953
+      ],
+      [
+       "ru",
+       0.009
+      ],
+      [
+       "es",
+       0.007
+      ]
+     ],
+     "pmax": 0.953,
+     "gate": 0.775,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "2. [Termek megnevezese, tetele] – [mennyiseg] db – Hiba: [pl. hianyolo",
+     "top": [
+      [
+       "hu",
+       0.851
+      ],
+      [
+       "de",
+       0.02
+      ],
+      [
+       "ru",
+       0.018
+      ]
+     ],
+     "pmax": 0.852,
+     "gate": 0.402,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "A hibas termekek a teljes megrendeles [szazalek]-at teszik ki. A hibat",
+     "top": [
+      [
+       "hu",
+       0.936
+      ],
+      [
+       "ru",
+       0.009
+      ],
+      [
+       "nl",
+       0.009
+      ]
+     ],
+     "pmax": 0.936,
+     "gate": 0.685,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "**Hivatkozas a szerzodesi feltetelekre:**",
+     "top": [
+      [
+       "hu",
+       0.89
+      ],
+      [
+       "ko",
+       0.031
+      ],
+      [
+       "uk",
+       0.012
+      ]
+     ],
+     "pmax": 0.899,
+     "gate": 0.541,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "A [szerzodes szama] szamu szerzodes [x]. pontja alapjan a besallito ko",
+     "top": [
+      [
+       "hu",
+       0.923
+      ],
+      [
+       "fi",
+       0.01
+      ],
+      [
+       "es",
+       0.009
+      ]
+     ],
+     "pmax": 0.923,
+     "gate": 0.668,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "**Igényeink:**",
+     "top": [
+      [
+       "hu",
+       0.98
+      ],
+      [
+       "ja",
+       0.005
+      ],
+      [
+       "fi",
+       0.003
+      ]
+     ],
+     "pmax": 0.98,
+     "gate": 0.857,
+     "acc_shift": -0.0
+    },
+    {
+     "text": "A fentiek alapjan az alabb foglalt igenyeinket terjesztjuk el:",
+     "top": [
+      [
+       "hu",
+       0.978
+      ],
+      [
+       "ru",
+       0.007
+      ],
+      [
+       "nl",
+       0.002
+      ]
+     ],
+     "pmax": 0.978,
+     "gate": 0.863,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "- **Kivetelkivanti szallitas:** A hibas termekek kivetelkivantjanak a ",
+     "top": [
+      [
+       "hu",
+       0.979
+      ],
+      [
+       "es",
+       0.004
+      ],
+      [
+       "nl",
+       0.002
+      ]
+     ],
+     "pmax": 0.979,
+     "gate": 0.861,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "- **Visszaterites:** A hibas termekek osszes levelre eszmeztese nelkul",
+     "top": [
+      [
+       "hu",
+       0.933
+      ],
+      [
+       "es",
+       0.012
+      ],
+      [
+       "nl",
+       0.008
+      ]
+     ],
+     "pmax": 0.933,
+     "gate": 0.735,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "- **Visszaterites a fizetesi osszegbol:** A hibas termekek ertekere [o",
+     "top": [
+      [
+       "hu",
+       0.902
+      ],
+      [
+       "ru",
+       0.014
+      ],
+      [
+       "fi",
+       0.012
+      ]
+     ],
+     "pmax": 0.903,
+     "gate": 0.572,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "Kerjuk, hogy a panaszunkhoz fuzoen **8 naptari napon belul** juttassak",
+     "top": [
+      [
+       "hu",
+       0.961
+      ],
+      [
+       "ru",
+       0.005
+      ],
+      [
+       "fi",
+       0.004
+      ]
+     ],
+     "pmax": 0.961,
+     "gate": 0.784,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "Kerjuk, hogy a jovo idoszakban tegyék meg a szukseges intezkedest, hog",
+     "top": [
+      [
+       "hu",
+       0.991
+      ],
+      [
+       "nl",
+       0.002
+      ],
+      [
+       "pt",
+       0.001
+      ]
+     ],
+     "pmax": 0.991,
+     "gate": 0.947,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "Reméljük, hogy a dolog barati egyuttvalasban rendezodik, és szamunkra ",
+     "top": [
+      [
+       "hu",
+       0.992
+      ],
+      [
+       "fi",
+       0.003
+      ],
+      [
+       "ko",
+       0.001
+      ]
+     ],
+     "pmax": 0.992,
+     "gate": 0.96,
+     "acc_shift": -0.0
+    },
+    {
+     "text": "Válaszukat tisztelettel varjuk.",
+     "top": [
+      [
+       "hu",
+       0.989
+      ],
+      [
+       "pt",
+       0.002
+      ],
+      [
+       "sk",
+       0.002
+      ]
+     ],
+     "pmax": 0.989,
+     "gate": 0.93,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "Tisztelettel,",
+     "top": [
+      [
+       "hu",
+       0.99
+      ],
+      [
+       "ru",
+       0.001
+      ],
+      [
+       "tr",
+       0.001
+      ]
+     ],
+     "pmax": 0.99,
+     "gate": 0.957,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "[Nev]",
+     "top": [
+      [
+       "hu",
+       0.966
+      ],
+      [
+       "de",
+       0.007
+      ],
+      [
+       "hi",
+       0.005
+      ]
+     ],
+     "pmax": 0.966,
+     "gate": 0.733,
+     "acc_shift": -0.0
+    },
+    {
+     "text": "[Beosztas]",
+     "top": [
+      [
+       "hu",
+       0.927
+      ],
+      [
+       "de",
+       0.014
+      ],
+      [
+       "cs",
+       0.011
+      ]
+     ],
+     "pmax": 0.927,
+     "gate": 0.544,
+     "acc_shift": -0.0
+    },
+    {
+     "text": "[Ceg]",
+     "top": [
+      [
+       "hu",
+       0.753
+      ],
+      [
+       "pl",
+       0.059
+      ],
+      [
+       "pt",
+       0.036
+      ]
+     ],
+     "pmax": 0.753,
+     "gate": 0.215,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "[Alairas]",
+     "top": [
+      [
+       "hu",
+       0.763
+      ],
+      [
+       "pt",
+       0.093
+      ],
+      [
+       "es",
+       0.063
+      ]
+     ],
+     "pmax": 0.777,
+     "gate": 0.553,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "**Mellekletek:**",
+     "top": [
+      [
+       "hu",
+       0.98
+      ],
+      [
+       "ru",
+       0.006
+      ],
+      [
+       "de",
+       0.003
+      ]
+     ],
+     "pmax": 0.98,
+     "gate": 0.83,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "1. Felveteli fenyokepek a hibas termekekrol",
+     "top": [
+      [
+       "hu",
+       0.992
+      ],
+      [
+       "ru",
+       0.001
+      ],
+      [
+       "pl",
+       0.001
+      ]
+     ],
+     "pmax": 0.992,
+     "gate": 0.961,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "2. A szallitmany level / csomaglevele masolata",
+     "top": [
+      [
+       "hu",
+       0.948
+      ],
+      [
+       "de",
+       0.006
+      ],
+      [
+       "cs",
+       0.006
+      ]
+     ],
+     "pmax": 0.948,
+     "gate": 0.753,
+     "acc_shift": -0.01
+    },
+    {
+     "text": "3. Szamla masolata",
+     "top": [
+      [
+       "hu",
+       0.885
+      ],
+      [
+       "ru",
+       0.036
+      ],
+      [
+       "pt",
+       0.019
+      ]
+     ],
+     "pmax": 0.885,
+     "gate": 0.673,
+     "acc_shift": -0.02
+    },
+    {
+     "text": "4. [Egyeb, ha szükseges]",
+     "top": [
+      [
+       "hu",
+       0.969
+      ],
+      [
+       "ko",
+       0.006
+      ],
+      [
+       "es",
+       0.003
+      ]
+     ],
+     "pmax": 0.969,
+     "gate": 0.815,
+     "acc_shift": -0.02
+    }
+   ],
+   "argmax": [
+    [
+     "hu",
+     974
+    ],
+    [
+     "ru",
+     1
+    ],
+    [
+     "ko",
+     1
+    ],
+    [
+     "nl",
+     1
+    ],
+    [
+     "ar",
+     1
+    ],
+    [
+     "fi",
+     1
+    ],
+    [
+     "es",
+     1
+    ]
+   ],
+   "acc_to_plain_flips": 0,
+   "flips": [],
+   "n_tokens": 980
+  }
+ }
+}

@@ -88,6 +88,9 @@ for name, qs, n in [("lora_thai", TH, 2), ("lora_tw", TWN, 2), ("lora_ko", KO, 3
     for q in qs:
         add(name, q, [{"role": "user", "content": q}], dict(OFF, **NT, max_tokens=2500), n=n, seed0=60)
 
+if os.environ.get("CMP_ONLY"):                               # e.g. CMP_ONLY=german: only these tests
+    jobs = [j for j in jobs if j[0] in os.environ["CMP_ONLY"].split(",")]
+
 async def one(s, sem, job):
     test, q, msgs, p = job
     async with sem:

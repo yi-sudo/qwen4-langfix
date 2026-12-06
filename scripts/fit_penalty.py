@@ -3,7 +3,10 @@ from config import MODEL_DIR, WORK_DIR
 import json, torch, base64, re, opencc, sys
 from safetensors import safe_open
 dev="cuda"; torch.manual_seed(0)
-d=torch.load(os.path.join(WORK_DIR,"hcap_ds3.pt")); H,Y,L,langs=d["H"],d["Y"],d["L"],d["langs"]; K=len(langs)
+# captures to fit on: v3c used hcap_ds3.pt alone; v4 adds the six new languages:
+#   LANGFIX_HCAP=hcap_ds3.pt,hcap_v4new.pt
+from hcap_util import load_hcap
+H,Y,L,langs=load_hcap(os.environ.get("LANGFIX_HCAP","hcap_ds3.pt").split(",")); K=len(langs)
 M=MODEL_DIR; V=248320
 idx=json.load(open(f"{M}/model.safetensors.index.json"))["weight_map"]; k=[n for n in idx if n.endswith("lm_head.weight")][0]
 with safe_open(f"{M}/{idx[k]}","pt",device="cpu") as f: W=f.get_tensor(k).to(dev,torch.bfloat16)
@@ -49,7 +52,13 @@ floor=torch.full((len(CLS),),FLOOR)
 for c,v in [("ascii_lower",-3),("ascii_other",-2),("latin_acc",-3)]: floor[CLS.index(c)]=v
 Acls=torch.maximum(Acls,floor[None,:])
 A=Acls[:,cls].t().contiguous().float()
-torch.save({"D":D.float().cpu(),"b":b.float().cpu(),"A":A,"beta":1.0,"langs":langs},os.path.join(WORK_DIR,"langfix_v3c.pt"))
+assert list(P["langs"])==langs, "the probe was fitted on other captures"
+OUT=os.environ.get("LANGFIX_OUT","langfix_v3c.pt")       # v4: LANGFIX_OUT=langfix_v4.pt, then fit_gate.py adds the gate
+torch.save({"D":D.float().cpu(),"b":b.float().cpu(),"A":A,"beta":1.0,"langs":langs},os.path.join(WORK_DIR,OUT))
+print("saved",OUT,"languages",langs)
+# every language's own scripts must be free (0): e.g. latin_acc for hu, cs, sk, ro, fi, hr
+for i,l in enumerate(langs):
+    print(f"  {l:8s} penalty-free classes:",[c for j,c in enumerate(CLS) if Acls[i,j]==0 and j>0])
 # 離線評估：NLL 變化 / 非本語言文字類別的機率質量
 own={i:set(c for c in range(len(CLS)) if U[i,c]>0.002) for i in range(K)}
 clsd=cls.to(dev); Ad=A.to(dev); Dd=D.float(); bd=b.float()

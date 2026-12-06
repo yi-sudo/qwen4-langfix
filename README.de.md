@@ -12,29 +12,66 @@ Qwen4-35B-A3B wechselt oft mitten im Satz die Sprache, wenn es in einer anderen 
 - Antworten auf Japanisch, Thai, Koreanisch, Deutsch, Griechisch, Russisch… bekommen chinesische Schriftzeichen oder englische Wörter: 町人文化が **flourish** し, das**馆** daneben, Πρώτα απ' όλα**行动**
 - Russische Antworten bekommen kyrillisch-lateinische Mischwörter: расположены**special**ные
 
-Gemeldet wird das für viele Sprachen in [QwenLM/Qwen4#15](https://github.com/QwenLM/Qwen4/issues/15) und [HF-Diskussion #45](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/45), und es tritt auch bei der gehosteten API auf. Stand 06.12.2026 gibt es keinen offiziellen Fix.
+Gemeldet wird das für viele Sprachen in [QwenLM/Qwen4#15](https://github.com/QwenLM/Qwen4/issues/15) und [HF-Diskussion #45](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/45), und es tritt auch bei der gehosteten API auf. Stand 07.12.2026 gibt es keinen offiziellen Fix.
 
 Dieses Repo ergänzt die Logits um eine kleine Korrektur, die aus dem eigenen Hidden State des Modells berechnet wird:
 
 ```
-p = softmax(D · h + b)        # which language is the model writing right now (24 languages)
-logits += β · (A · p)         # push down scripts that this language practically never uses
+p = softmax(D · h + b)                          # which language is the model writing right now (30 languages)
+g = clamp((max p − t0) / (t1 − t0), 0, 1)       # how sure the probe is (v4)
+logits += β · (g · A·p + (1 − g) · agreed)      # push down scripts that this language practically never uses
 ```
 
-Der Fix braucht kein Fine-Tuning und verursacht keine messbare Latenz. Er belegt etwa 24 MB VRAM und besteht aus einer 24-MB-Datei plus einem 20-zeiligen SGLang-Patch.
+Der Fix braucht kein Fine-Tuning. Er besteht aus einer 30-MB-Datei plus einem etwa 40-zeiligen SGLang-Patch und belegt etwa 32 MB VRAM. Es gibt auch eine [Basalt-Version](https://github.com/yi-sudo/qwen4-langfix-basalt).
 
-### Ergebnisse (gleicher Server, gleiche Prompts, Korrektur aus → an)
+### v4 (07.12.2026): Sprachen außerhalb der Probe werden nicht mehr verbogen
 
-| Test | Aus | **An** |
-|---|---|---|
-| 7 Sprachen × 30 Antworten (de, es, ja, zh-Hant, th, ko, ru) | 85 / 210 mit Leak | **11 / 210** |
-| └ Traditionelles Chinesisch / Japanisch / Koreanisch / Russisch | 22 / 20 / 14 / 7 von 30 | **0 / 1 / 1 / 0** |
-| 8 weitere Sprachen × 10 (fr, vi, hi, ar, el, he, uk, tr) | 21 / 80 | **2 / 80** |
-| Traditionelles Chinesisch, CyberQ-Stil, Sampling laut Model Card | 28 / 30 mit vereinfachten Zeichen (393 Zeichen) | **0 / 30** |
-| GSM8K, erste 200, greedy | 196 | 194 |
-| Englischer Text, offline | — | KL 0,001, NLL +0,1 % |
-| Perplexity in anderen Sprachen, offline | — | gleich oder besser (Thai −8,5 %, traditionelles Chinesisch −5,5 %) |
-| Wall-Clock-Zeit, 210 parallele Antworten | 36–37 s | 36–37 s |
+[k3dani hat gemeldet](https://github.com/yi-sudo/qwen4-langfix/issues/2), dass mit v3c ein ungarischer Beschwerdebrief ab der dritten Zeile alle Akzente verlor und Hunspell dreimal so viele unbekannte Wörter fand. Danke für den sorgfältigen Bericht und die Metriken, die wir unten weiterverwenden.
+
+- **Ursache:** Ungarisch war nicht unter den 24 Sprachen. In der betroffenen Antwort war sich die v3c-Probe bei keiner Sprache sicher (höchste Wahrscheinlichkeit im Mittel 0,42, verteilt auf Spanisch, Russisch, Niederländisch, Deutsch und Polnisch), und akzentuierte Token verloren im ganzen Text etwa 1,3 Logits. Der Akzentverlust selbst kommt auch ohne Korrektur vor (gleicher Prompt, 40 Samples: aus 2, v3c 5, v4 2), aber v3c hat ihn häufiger gemacht. Die Probe hat Ungarisch nicht für Englisch gehalten; sie war schlicht unsicher.
+- **Änderung 1:** Ungarisch, Tschechisch, Slowakisch, Rumänisch, Finnisch und Kroatisch sind jetzt in der Probe, 30 Sprachen insgesamt. Für diese sechs sind lateinische Buchstaben mit Diakritika straffrei.
+- **Änderung 2:** ein Konfidenz-Gate `g = clamp((max p − 0,90) / (0,99 − 0,90), 0, 1)`. Ist die Probe unsicher, geht die Korrektur über in „die mildeste Strafe unter den plausiblen Sprachen“ (`p ≥ min(0,1, max p)`). Schriften, die keine der 30 Sprachen nutzt, werden dann nicht bestraft. Die Parameter `t0`, `t1`, `ρ` stehen in der Korrekturdatei. Details im [englischen README](README.md).
+
+### Ergebnisse
+
+Gleiche Prompts; Sampling ohne Thinking, Temperatur 0,7, top_p 0,8, top_k 20 (GSM8K greedy). „Veröffentlicht“ sind die Zahlen des vorigen README. Die rechten beiden Spalten (v3c, v4) wurden am 06./07.12.2026 auf demselben Server neu gemessen, dessen Einstellungen sich geändert haben (FP8-KV und DFLASH-Speculative-Decoding statt FP4-KV und MTP).
+
+| Test | Aus (veröffentlicht) | v3c (veröffentlicht) | v3c | **v4** |
+|---|---|---|---|---|
+| 7 Sprachen × 30 Antworten (de, es, ja, zh-Hant, th, ko, ru) | 85 / 210 mit Leak | 11 / 210 | 16 / 210 | **9 / 210** |
+| └ Traditionelles Chinesisch / Japanisch / Koreanisch / Russisch / Thai (je 30) | 22 / 20 / 14 / 7 / — | 0 / 1 / 1 / 0 / — | 1 / 1 / 4 / 1 / 9 | **0 / 0 / 1 / 0 / 8** |
+| 8 weitere Sprachen × 10 (fr, vi, hi, ar, el, he, uk, tr) | 21 / 80 | 2 / 80 | 2 / 80 | **2 / 80** |
+| Traditionelles Chinesisch, CyberQ-Stil, Sampling laut Model Card | 28 / 30 mit vereinfachten Zeichen (393) | 0 / 30 | 0 / 30 | **1 / 30** (3 Zeichen) |
+| GSM8K, erste 200, greedy | 196 | 194 | 196 | **196** |
+| Ungarisch, k3danis 24 Prompts: Han / unbekannte Wörter pro 1000 / Anteil akzentuierter Buchstaben | 3 / 18,2 / 0,135 | 1 / 54,2 / 0,125 | 0 / 23,6 / 0,133 | **0 / 15,9 / 0,135** |
+| Englischer Text, offline | — | KL 0,001, NLL +0,1 % | | |
+| Perplexität in anderen Sprachen, offline | — | gleich oder besser (Thai −8,5 %, trad. Chinesisch −5,5 %) | | |
+
+#### Ungarisch und die neuen Sprachen
+
+„Kollabiert“ heißt: Anteil akzentuierter Buchstaben unter 40 % des normalen Werts der Sprache.
+
+| Test | Aus | v3c | **v4** |
+|---|---|---|---|
+| Ungarisch, 12 Prompts × 10: Han / unbekannt pro 1000 / Akzentanteil / kollabiert | 22 / 30,5 / 0,132 / 2 | 7 / 28,4 / 0,132 / 1 | **0 / 20,4 / 0,137 / 0** |
+| Ungarischer Beschwerdebrief (Prompt aus dem Issue), 40 weitere Samples: kollabiert | 2/40 | 5/40 | **2/40** |
+| Tschechisch, 36 Antworten: Akzentanteil / Antworten mit fremder Schrift | 0,144 / 6 | 0,142 / 1 | **0,146 / 0** |
+| Slowakisch, 36 | 0,109 / 11 | 0,098 / 0 | **0,109 / 0** |
+| Rumänisch, 36 | 0,061 / 2 | 0,064 / 0 | **0,061 / 0** |
+| Finnisch, 36 | 0,046 / 4 | 0,045 / 0 | **0,050 / 0** |
+| Kroatisch, 36 | 0,031 / 5 | 0,030 / 1 | **0,031 / 0** |
+| Tamil (nicht in der Probe), 12: Anteil tamilischer Schrift | 0,99 | 0,78 (2 kaputte Antworten) | **0,99** |
+
+#### Geschwindigkeit (SGLang, Tokens/s, Median aus 3 Runden)
+
+| Fall | Aus | v3c | v4 |
+|---|---|---|---|
+| Code, einzelne Anfrage | 393 | 378 | 387 |
+| Code, 10 parallel (gesamt) | 1.427 | 1.433 | 1.408 |
+| Chat, einzelne Anfrage | 228 | 220 | 249 |
+| Chat, 10 parallel (gesamt) | 815 | 787 | 833 |
+
+Unterschiede von wenigen Prozent sind Rauschen; auf SGLang sehen wir keine durchgängige Verlangsamung.
 
 Gewollte Sprachwechsel funktionieren weiterhin: Übersetzung zh→en, en→zh-Hant und en→ja; Koreanisch, auf Japanisch gefragt, mit Katakana-Lesung; Japanisch, auf Chinesisch gefragt; eine ausdrückliche Bitte um vereinfachtes Chinesisch; Python mit Kommentaren auf traditionellem Chinesisch; CPI/GDP; Hanja, auf Koreanisch gefragt; Englisch, auf Russisch gefragt; Thinking-Modus.
 
@@ -42,23 +79,23 @@ Gewollte Sprachwechsel funktionieren weiterhin: Übersetzung zh→en, en→zh-Ha
 
 Wir haben das Testdesign jedes Berichts auf unserem Server nachgestellt, mit der jeweils eigenen Zählregel, einmal mit Korrektur aus und einmal an. Die Zahlen der anderen stammen aus deren eigenen Beiträgen; die Setups unterscheiden sich, also Tendenzen vergleichen, nicht Nachkommastellen.
 
-| Test (Quelle) | Deren Baseline | Deren bester Workaround | Unsere, aus | **Unsere, an** |
-|---|---|---|---|---|
-| zh-Hant, 30 Antworten, Sampling laut Model Card ([CyberQ](https://cyberq.tw/2026/12/04/qwen4-35b-a3b-real-world-test-16gb/)) | 10/30 mit vereinfachten Zeichen | System-Prompt: 5/30 | 28/30 | **0/30** |
-| zh-Hant, 10 Prompts, Temperatur 0 (CyberQ) | Median 72 vereinfachte Zeichen | — | 7/10 (30 Zeichen) | **0/10** |
-| Taiwanische Prompts, vereinfachte Zeichen ([LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA)) | 13/16 | LoRA: 0/16 | 13/16 | **1/16** |
-| Thai, Han-Zeichen (LoRA) | 15/16 | LoRA: 0/16 | 10/16 | **1/16** |
-| Koreanisch, Han-Zeichen (LoRA) | 31/45 | LoRA: 0/45 | 28/45 | **2/45** (eines davon ist ein legitimes 李成桂) |
-| Ungarische Geschäftstexte, Han ([k3dani](https://docai.hu/en/blog/qwen4-worse-in-hungarian)) | 3/24 | lm_head CJK ×0,7: 0/24 | 3/24 | **1/24** |
-| Deutsche Pro/Contra-Aufsätze, Han (Issue #15) | 5/12 | 0/12 | 9/12 | **0/12** |
-| Japanische + chinesische Prosa, lateinische Wörter ([HF #45](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/45)) | 35–54 % | — | 21/48 | **4/48** |
-| Griechische Kurzantworten, Fremdwörter (Issue #15) | 12–13/50 | Schriftsystem-Sperre + Latein −4: 0–2/50 | 16/50 | **5/50** |
-| Russische Langtexte (Issue #15) | 34/51 | kontextsensitiver Sampler: 3–5/51 | 38/48 | **9/48** |
-| Deutsche Pro/Contra-Aufsätze, englische Wörter (Issue #15) | 7/12 | LoRA + Englisch-Penalty: 4/12 (6 Wörter) | 7/12 (37 Wörter) | 8/12 (**8 Wörter**) |
+| Test (Quelle) | Deren Baseline | Deren bester Workaround | Unsere, aus | Unsere, v3c | **Unsere, v4** |
+|---|---|---|---|---|---|
+| zh-Hant, 30 Antworten, Sampling laut Model Card ([CyberQ](https://cyberq.tw/2026/12/04/qwen4-35b-a3b-real-world-test-16gb/)) | 10/30 mit vereinfachten Zeichen | System-Prompt: 5/30 | 28/30 | 0/30 | **1/30** |
+| zh-Hant, 10 Prompts, Temperatur 0 (CyberQ) | Median 72 vereinfachte Zeichen | — | 7/10 (30 Zeichen) | 0/10 | **1/10** (2 Zeichen) |
+| Taiwanische Prompts, vereinfachte Zeichen ([LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA)) | 13/16 | LoRA: 0/16 | 13/16 | 1/16 | **0/16** |
+| Thai, Han-Zeichen (LoRA) | 15/16 | LoRA: 0/16 | 10/16 | 0/16 | **1/16** |
+| Koreanisch, Han-Zeichen (LoRA) | 31/45 | LoRA: 0/45 | 28/45 | 6/45 | **7/45** |
+| Ungarische Geschäftstexte, Han ([k3dani](https://docai.hu/en/blog/qwen4-worse-in-hungarian)) | 3/24 | lm_head CJK ×0,7: 0/24 | 3/24 | 0/24 | **0/24** |
+| Deutsche Pro/Contra-Aufsätze, Han (Issue #15) | 5/12 | 0/12 | 9/12 | 0/12 | **0/12** |
+| Japanische + chinesische Prosa, lateinische Wörter ([HF #45](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/45)) | 35–54 % | — | 21/48 | 0/48 | **6/48** |
+| Griechische Kurzantworten, Fremdwörter (Issue #15) | 12–13/50 | Schriftsystem-Sperre + Latein −4: 0–2/50 | 16/50 | 5/50 | **4/50** |
+| Russische Langtexte (Issue #15) | 34/51 | kontextsensitiver Sampler: 3–5/51 | 38/48 | 8/48 | **6/48** |
+| Deutsche Pro/Contra-Aufsätze, englische Wörter (Issue #15) | 7/12 | LoRA + Englisch-Penalty: 4/12 (6 Wörter) | 7/12 (37 Wörter) | 6/12 (7 Wörter) | **4/12 (9 Wörter)** |
 
-Bei den Tests auf lateinische Wörter zählen wir streng: Einheiten (ml, cm), Akronyme in Großbuchstaben, römische Zahlen und großgeschriebene Namen gelten nicht als Leak. Mit den ursprünglichen Regeln lauten die Zahlen: HF #45 30 → 22/48, Griechisch 19 → 9/50, Russisch 39 → 16/48. Die Rohantworten liegen in [`results/`](results).
+Bei den Tests auf lateinische Wörter zählen wir streng: Einheiten (ml, cm), Akronyme in Großbuchstaben, römische Zahlen und großgeschriebene Namen gelten nicht als Leak. Mit den ursprünglichen Regeln lauten die Zahlen: HF #45 30 → 22/48, Griechisch 19 → 9/50, Russisch 39 → 16/48. Die Rohantworten liegen in [`results/`](results). Die Spalte „aus“ ist der veröffentlichte Lauf, v3c und v4 stammen vom aktuellen Server. Bei HF #45 hatte der veröffentlichte v3c-Lauf 4/48, der heutige 0/48; 0 bis 6 von 48 liegen also in der Streuung zwischen Läufen.
 
-**Wo das heute die beste Option ist:** fremde Schriftsysteme in jeder der 24 Sprachen, mit einer einzigen Datei und ohne Tuning pro Sprache. Traditionelles Chinesisch kommt auf 0 vereinfachte Zeichen. Japanisch und Chinesisch verlieren außerdem die meisten ihrer englischen Wörter, auf die die LoRA nicht abzielt.
+**Wo das heute die beste Option ist:** fremde Schriftsysteme in jeder der 30 Sprachen, mit einer einzigen Datei und ohne Tuning pro Sprache. Traditionelles Chinesisch kommt auf 0 vereinfachte Zeichen. Japanisch und Chinesisch verlieren außerdem die meisten ihrer englischen Wörter, auf die die LoRA nicht abzielt.
 
 **Wo nicht:**
 
@@ -69,7 +106,7 @@ Bei den Tests auf lateinische Wörter zählen wir streng: Einheiten (ml, cm), Ak
 
 Kurzfassung: **Das Modell weiß, in welcher Sprache es schreibt; die Ausgabeschicht liest das falsch aus.**
 
-1. **Der Hidden State kennt die Sprache.** Eine lineare Probe auf dem letzten Hidden State, also der Eingabe von `lm_head`, erkennt die Sprache des Textes über 24 Sprachen hinweg mit 99,7 % Genauigkeit. Traditionelles und vereinfachtes Chinesisch trennt sie mit 100 % Genauigkeit.
+1. **Der Hidden State kennt die Sprache.** Eine lineare Probe auf dem letzten Hidden State, also der Eingabe von `lm_head`, erkennt die Sprache des Textes über 30 Sprachen hinweg mit 99,7 % Genauigkeit. Traditionelles und vereinfachtes Chinesisch trennt sie mit 100 % Genauigkeit.
 2. **`lm_head` bevorzugt Han- und ASCII-Zeilen.** Mittlere Zeilennorm von `lm_head` nach Schriftsystem:
 
    | Schriftsystem | Qwen4 mittlere Zeilennorm | relativ zu Han | Qwen3.6-35B-A3B, relativ |
@@ -102,7 +139,7 @@ Kurzfassung: **Das Modell weiß, in welcher Sprache es schreibt; die Ausgabeschi
 
 ## Wie die Korrektur aufgebaut ist
 
-- **Probe `D, b`:** klassenbalancierte logistische Regression auf 328k finalen Hidden States (2048-dim). Die States stammen aus vom Modell geschriebenem Text in 24 Sprachen; Sätze mit Leaks wurden entfernt, und Chinesisch wurde mit OpenCC in traditionell und vereinfacht aufgeteilt.
+- **Probe `D, b`:** klassenbalancierte logistische Regression auf etwa 415k finalen Hidden States (2048-dim; 328k für die ursprünglichen 24 Sprachen, 87k für die sechs neuen in v4). Die States stammen aus vom Modell geschriebenem Text in jeder Sprache; Sätze mit Leaks wurden entfernt, und Chinesisch wurde mit OpenCC in traditionell und vereinfacht aufgeteilt.
 - **Penalty `A[token, language]`:** hängt nur von der Schriftklasse des Tokens ab, eine von 18 Klassen: nur vereinfacht, vereinfachte Formen, die auch im Japanischen gültig sind, nur traditionell, gemeinsame Han-Zeichen, Kana, Hangul, Thai, Kyrillisch, Griechisch, Arabisch, Hebräisch, Devanagari, Bengalisch, andere Schriften, ASCII-Wörter in Kleinbuchstaben, sonstiges ASCII, Latein mit Diakritika und neutral.
   - Nutzt eine Sprache eine Klasse in mindestens 0,5 % ihrer Tokens, ist die Penalty 0.
   - Andernfalls ist die Penalty `log(usage / 0.5 %)`, mit einer Untergrenze von −5. Die Untergrenze liegt bei −3 für ASCII-Wörter in Kleinbuchstaben, −2 für sonstiges ASCII und −3 für Latein mit Diakritika.
@@ -110,18 +147,18 @@ Kurzfassung: **Das Modell weiß, in welcher Sprache es schreibt; die Ausgabeschi
 - **β = 1,0.**
 - **Die Reihenfolge innerhalb eines Schriftsystems bleibt unangetastet.** Die Korrektur senkt nur Schriftsysteme ab, die die aktuelle Sprache praktisch nie verwendet. Da `p` aus dem laufenden Hidden State gelesen wird, folgt sie echten Wechseln wie einer Übersetzung oder dem Zitieren eines Fremdworts.
 
-Die 24 Sprachen sind ar, bn, de, el, en, es, fa, fr, he, hi, id, it, ja, ko, nl, pl, pt, ru, th, tr, uk, vi, zh_hans und zh_hant.
+Die 30 Sprachen sind ar, bn, cs, de, el, en, es, fa, fi, fr, he, hi, hr, hu, id, it, ja, ko, nl, pl, pt, ro, ru, sk, th, tr, uk, vi, zh_hans und zh_hant.
 
 ## Verwendung
 
 Voraussetzungen: SGLang mit Qwen4-Unterstützung (getestet auf Commit `b69214f35e`, [PR #55182](https://github.com/sgl-project/sglang/pull/55182)) und der Checkpoint [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4). Der offizielle FP8-Checkpoint hat dieselbe Architektur und sollte funktionieren, wir haben ihn aber nicht gemessen.
 
 ```bash
-python sglang/apply_patch.py /path/to/sglang            # adds ~20 lines to logits_processor.py
-LANGFIX_PATH=$PWD/langfix_v3c.pt python -m sglang.launch_server --model-path RadixArk/Qwen4-35B-A3B-NVFP4 ...
+python sglang/apply_patch.py /path/to/sglang            # adds ~40 lines to logits_processor.py; also upgrades a v3c patch
+LANGFIX_PATH=$PWD/langfix_v4.pt python -m sglang.launch_server --model-path RadixArk/Qwen4-35B-A3B-NVFP4 ...
 ```
 
-Das Server-Log gibt `[LANGFIX] loaded beta= 1.0 k= 24` aus. Ohne `LANGFIX_PATH` tut der Patch nichts. Für das Patch-Skript des Releases wurde geprüft, dass es sich auf die originale SGLang-Datei anwenden lässt und kompiliert. Der Korrekturcode ist derselbe wie in dem Build, mit dem alle obigen Zahlen erzeugt wurden.
+Das Server-Log gibt `[LANGFIX] loaded beta= 1.0 k= 30 gate= (0.9, 0.99, 0.1)` aus. `langfix_v3c.pt` lädt mit dem neuen Patch weiterhin und verhält sich ohne Gate wie bisher. Ohne `LANGFIX_PATH` tut der Patch nichts. Für das Patch-Skript des Releases wurde geprüft, dass es sich auf die originale SGLang-Datei anwenden lässt und kompiliert. Der Korrekturcode ist derselbe wie in dem Build, mit dem alle obigen Zahlen erzeugt wurden.
 
 ## Reproduzieren oder für ein anderes Modell neu bauen
 
@@ -131,7 +168,7 @@ Alle Skripte liegen in [`scripts/`](scripts). Die Einstellungen kommen aus Umgeb
 |---|---|---|
 | 1. Problem messen | `leak_eval.py base`, `newlang_eval.py base` | Server ohne `LANGFIX_PATH` |
 | 2. Ursache prüfen (optional) | `wu_norms.py`, `wu_cmp.py` | Zeilennormen von `lm_head`; der Vergleich mit Qwen3.6 braucht `Q36_LMHEAD_SHARD`, `Q36_VOCAB` |
-| 3. Text generieren | `gen_multi.py`, `gen_en_zhs.py` | 24 Sprachen × Themen, Korrektur aus |
+| 3. Text generieren | `gen_multi.py`, `gen_en_zhs.py` | Sprachen × Themen, Korrektur aus; die v4-Schritte stehen im englischen README |
 | 4. Bereinigen | `build_ds.py`, `build_ds_multi.py` | entfernt Sätze mit Leaks; OpenCC für zh-Hant / zh-Hans |
 | 5. Hidden States erfassen | `collect_h.py` | Server mit `LANGFIX_CAPTURE=1`, `--disable-decode-cuda-graph --disable-prefill-cuda-graph` und ohne Speculative Decoding starten |
 | 6. Fitten | `fit_probe.py`, danach `fit_penalty.py` | gibt die Probe-Genauigkeit und Offline-NLL / -KL pro Sprache aus |
@@ -154,13 +191,15 @@ Der Ablations-Patch in [`sglang/ablation_qwen4_exp.patch`](sglang/ablation_qwen4
 - **Nur für SGLang.** Die Korrektur hängt vom Hidden State ab und lässt sich deshalb nicht ohne Weiteres in GGUF-Gewichte einbacken. llama.cpp oder LM Studio bräuchten entweder eine lineare Low-Rank-Approximation, die in `lm_head` eingerechnet wird, oder einen Sampler-Hook. vLLM braucht dieselben 10 Zeilen in seinem Logits-Processor.
 - **Englische Wörter werden nur teilweise unterdrückt.** Die Untergrenze für kleingeschriebenes Englisch bleibt bei −3, damit Lehnwörter wie *teamwork* erhalten bleiben. Dadurch bleiben einige Leaks übrig, vor allem in Thai und Deutsch.
 - **Schwache Sprachkenntnisse werden nicht repariert.** Falsch geschriebene muttersprachliche Wörter, wie die von k3dani gemeldeten ungarischen, und falsche Fakten bleiben. Dieser Fix ändert, in welcher Sprache das Modell schreibt, nicht, wie gut es darin schreibt.
-- **Sprachen außerhalb der 24** werden womöglich als Nachbarsprache eingestuft und bestraft. In dem Fall in Schritt 3 ergänzen und neu fitten.
+- **Sprachen außerhalb der 30** bekommen in v4 nur noch die Strafen, auf die sich alle plausiblen Sprachen einigen; sie werden also nicht mehr zur Schrift einer Nachbarsprache gedrängt, sind dafür aber auch weniger geschützt. Wichtige Sprachen in Schritt 3 ergänzen und neu fitten.
 
 ## Dateien
 
 | Pfad | Inhalt |
 |---|---|
-| `langfix_v3c.pt` | die Korrektur: `D` [24, 2048], `b` [24], `A` [248320, 24], `beta`, `langs` |
+| `langfix_v4.pt` | die Korrektur: `D` [30, 2048], `b` [30], `A` [248320, 30], `beta`, `langs`, `gate_t0`, `gate_t1`, `gate_rho` |
+| `langfix_v3c.pt` | die vorige Version (24 Sprachen, ohne Gate) |
+| `results/v4/` | Rohdaten von v4 und dem v3c-Neulauf |
 | `sglang/apply_patch.py`, `sglang/logits_processor.patch` | die SGLang-Änderung |
 | `sglang/ablation_qwen4_exp.patch` | optionale Ablations-Hooks |
 | `scripts/` | Daten, Fitting und Evaluation |

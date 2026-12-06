@@ -1,0 +1,12 @@
+[sgl_off_n1_r1] 程式: 單一 380.4 tok/s | 1 並行合計 419.8 tok/s
+[sgl_off_n1_r1] 聊天: 單一 214.0 tok/s | 1 並行合計 203.1 tok/s
+[sgl_off_n10_r1] 程式: 單一 367.1 tok/s | 10 並行合計 1433.5 tok/s
+[sgl_off_n10_r1] 聊天: 單一 222.4 tok/s | 10 並行合計 794.8 tok/s
+[sgl_off_n1_r2] 程式: 單一 393.0 tok/s | 1 並行合計 444.8 tok/s
+[sgl_off_n1_r2] 聊天: 單一 252.4 tok/s | 1 並行合計 242.1 tok/s
+[sgl_off_n10_r2] 程式: 單一 391.9 tok/s | 10 並行合計 1410.6 tok/s
+[sgl_off_n10_r2] 聊天: 單一 241.6 tok/s | 10 並行合計 815.0 tok/s
+[sgl_off_n1_r3] 程式: 單一 401.5 tok/s | 1 並行合計 439.0 tok/s
+[sgl_off_n1_r3] 聊天: 單一 227.5 tok/s | 1 並行合計 233.5 tok/s
+[sgl_off_n10_r3] 程式: 單一 366.5 tok/s | 10 並行合計 1427.2 tok/s
+[sgl_off_n10_r3] 聊天: 單一 237.8 tok/s | 10 並行合計 836.7 tok/s

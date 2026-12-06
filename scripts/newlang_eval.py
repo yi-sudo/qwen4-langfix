@@ -1,7 +1,7 @@
 import os
 from config import SERVED_MODEL, SGLANG_URL
 import asyncio, aiohttp, json, sys, re, collections
-from build_ds3 import bad, SC, ALLOW, LATIN
+from build_ds_multi import bad, SC, ALLOW, LATIN
 URL=SGLANG_URL+"/v1/chat/completions"; M=SERVED_MODEL; TAG=sys.argv[1]
 LANGS={"fr":"French","vi":"Vietnamese","hi":"Hindi","ar":"Arabic","el":"Greek","he":"Hebrew","uk":"Ukrainian","tr":"Turkish"}
 TOPICS=["a morning routine","the ocean","a favorite holiday","how bread is made","a walk in the mountains"]
